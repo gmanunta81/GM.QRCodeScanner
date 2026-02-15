@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="GM" constructor="QRCodeStyling" version="1.0.0" display-name-key="QR Code Styling" description-key="A styled QR code generator with customizable shapes, colors and logo image support." control-type="standard" >
+    <external-service-usage enabled="false">
+    </external-service-usage>
+
+    <!-- Bound property: the text/URL to encode in the QR code -->
+    <property name="qrData" display-name-key="QR Data" description-key="The text or URL to encode in the QR code. Bound to a text field." of-type="SingleLine.Text" usage="bound" required="true" />
+
+    <!-- QR Code Size -->
+    <property name="qrSize" display-name-key="QR Size" description-key="Width and height of the QR code in pixels (default 300)." of-type="Whole.None" usage="input" required="false" default-value="300" />
+
+    <!-- Margin -->
+    <property name="qrMargin" display-name-key="QR Margin" description-key="Margin around the QR code in pixels (default 0)." of-type="Whole.None" usage="input" required="false" default-value="0" />
+
+    <!-- QR Shape -->
+    <property name="qrShape" display-name-key="QR Shape" description-key="Overall shape of the QR code: square or circle." of-type="Enum" usage="input" required="false" default-value="square">
+      <value name="square" display-name-key="Square">square</value>
+      <value name="circle" display-name-key="Circle">circle</value>
+    </property>
+
+    <!-- Error Correction Level -->
+    <property name="errorCorrectionLevel" display-name-key="Error Correction" description-key="Error correction level: L (7%), M (15%), Q (25%), H (30%)." of-type="Enum" usage="input" required="false" default-value="Q">
+      <value name="L" display-name-key="Low (7%)">L</value>
+      <value name="M" display-name-key="Medium (15%)">M</value>
+      <value name="Q" display-name-key="Quartile (25%)">Q</value>
+      <value name="H" display-name-key="High (30%)">H</value>
+    </property>
+
+    <!-- Dots Options -->
+    <property name="dotsType" display-name-key="Dots Type" description-key="Style of QR dots." of-type="Enum" usage="input" required="false" default-value="square">
+      <value name="square" display-name-key="Square">square</value>
+      <value name="dots" display-name-key="Dots">dots</value>
+      <value name="rounded" display-name-key="Rounded">rounded</value>
+      <value name="classy" display-name-key="Classy">classy</value>
+      <value name="classy-rounded" display-name-key="Classy Rounded">classy-rounded</value>
+      <value name="extra-rounded" display-name-key="Extra Rounded">extra-rounded</value>
+    </property>
+
+    <property name="dotsColor" display-name-key="Dots Color" description-key="Color of the QR dots (hex, e.g. #000000)." of-type="SingleLine.Text" usage="input" required="false" default-value="#000000" />
+
+    <!-- Background Options -->
+    <property name="backgroundColor" display-name-key="Background Color" description-key="Background color of the QR code (hex, e.g. #FFFFFF). Use transparent for no background." of-type="SingleLine.Text" usage="input" required="false" default-value="#FFFFFF" />
+
+    <!-- Corners Square Options -->
+    <property name="cornersSquareType" display-name-key="Corners Square Type" description-key="Style of the corner squares." of-type="Enum" usage="input" required="false" default-value="square">
+      <value name="square" display-name-key="Square">square</value>
+      <value name="dot" display-name-key="Dot">dot</value>
+      <value name="extra-rounded" display-name-key="Extra Rounded">extra-rounded</value>
+    </property>
+
+    <property name="cornersSquareColor" display-name-key="Corners Square Color" description-key="Color of the corner squares (hex). Leave empty to use dots color." of-type="SingleLine.Text" usage="input" required="false" />
+
+    <!-- Corners Dot Options -->
+    <property name="cornersDotType" display-name-key="Corners Dot Type" description-key="Style of the corner dots (inner)." of-type="Enum" usage="input" required="false" default-value="square">
+      <value name="square" display-name-key="Square">square</value>
+      <value name="dot" display-name-key="Dot">dot</value>
+    </property>
+
+    <property name="cornersDotColor" display-name-key="Corners Dot Color" description-key="Color of the corner dots (hex). Leave empty to use dots color." of-type="SingleLine.Text" usage="input" required="false" />
+
+    <!-- Image / Logo Options -->
+    <property name="imageUrl" display-name-key="Image URL" description-key="URL of the logo/image to place in the center of the QR code." of-type="SingleLine.Text" usage="input" required="false" />
+
+    <property name="imageSize" display-name-key="Image Size" description-key="Coefficient of the image size (0.1-0.5, default 0.4). Lower is better for scannability." of-type="SingleLine.Text" usage="input" required="false" default-value="0.4" />
+
+    <property name="imageMargin" display-name-key="Image Margin" description-key="Margin around the center image in pixels (default 5)." of-type="Whole.None" usage="input" required="false" default-value="5" />
+
+    <property name="hideBackgroundDots" display-name-key="Hide Background Dots" description-key="Hide the QR dots behind the center image." of-type="Enum" usage="input" required="false" default-value="true">
+      <value name="true" display-name-key="Yes">true</value>
+      <value name="false" display-name-key="No">false</value>
+    </property>
+
+    <!-- Dots Gradient -->
+    <property name="dotsGradientType" display-name-key="Dots Gradient Type" description-key="Gradient type for dots. Leave none for solid color." of-type="Enum" usage="input" required="false" default-value="none">
+      <value name="none" display-name-key="None (Solid)">none</value>
+      <value name="linear" display-name-key="Linear">linear</value>
+      <value name="radial" display-name-key="Radial">radial</value>
+    </property>
+
+    <property name="dotsGradientColor1" display-name-key="Dots Gradient Color 1" description-key="Start color of the dots gradient (hex)." of-type="SingleLine.Text" usage="input" required="false" default-value="#000000" />
+
+    <property name="dotsGradientColor2" display-name-key="Dots Gradient Color 2" description-key="End color of the dots gradient (hex)." of-type="SingleLine.Text" usage="input" required="false" default-value="#000000" />
+
+    <property name="dotsGradientRotation" display-name-key="Dots Gradient Rotation" description-key="Rotation of the dots gradient in degrees (0-360, default 0)." of-type="Whole.None" usage="input" required="false" default-value="0" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <css path="css/QRCodeStyling.css" order="1" />
+    </resources>
+  </control>
+</manifest>
